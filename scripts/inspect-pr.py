@@ -446,6 +446,13 @@ def validate_screensaver_dir(pkg_dir: Path) -> tuple[list[str], list[str], list[
             q_err, q_warn = check_qml_source(qml_file.read_text(encoding='utf-8', errors='replace'), rel)
             errors.extend(q_err)
             warnings.extend(q_warn)
+        webps = sorted(f.relative_to(pkg_dir).as_posix() for f in pkg_dir.rglob('*.webp'))
+        if webps:
+            warnings.append(
+                f"QML package includes {len(webps)} .webp image(s) (e.g. {webps[0]}): "
+                "webOS 4 Qt 5 has no libqwebp.so, so use PNG/JPEG for webOS 4 support "
+                "or set requires.webos >= 5."
+            )
 
     return errors, warnings, notes
 

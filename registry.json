@@ -52,7 +52,10 @@
         "en": "A Christmas night in a snowy mountain village. Follow two playful penguins from the sparkling fir to the ice rink, the midnight express and a moonlit sleigh ride."
       },
       "previewUrl": "https://raw.githubusercontent.com/Bigdazza18/glasshouse-winterlight/v1.0.1/winterlight/preview.jpg",
-      "size": 1538296
+      "size": 1538296,
+      "requires": {
+        "webos": 5
+      }
     },
     {
       "kind": "nosignal",
